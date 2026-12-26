@@ -22,12 +22,14 @@ export function BannerCard({ product }: BannerItemCardProps) {
 
       <CardContent className="text-muted-foreground">{product.description}</CardContent>
 
-      <CardFooter className="mt-auto pt-3 pb-4 font-semibold text-foreground">
-        {product.price.toLocaleString("id-ID", {
-          style: "currency",
-          currency: "IDR",
-          maximumFractionDigits: 0,
-        })}
+      <CardFooter className="mt-auto pt-3 pb-4">
+        <div className="font-semibold text-foreground">
+          {product.price.toLocaleString("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            maximumFractionDigits: 0,
+          })}
+        </div>
       </CardFooter>
     </Card>
   )

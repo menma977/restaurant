@@ -117,7 +117,7 @@ export const menuProducts: MenuProduct[] = [
     price: 28000,
     categoryId: 4,
     image: "/products/sego-soun-bandeng-presto.png",
-    isRecommended: false,
+    isRecommended: true,
   },
   {
     id: 14,
@@ -144,7 +144,7 @@ export const menuProducts: MenuProduct[] = [
     price: 10000,
     categoryId: 6,
     image: "/products/es-jeruk-nipis.png",
-    isRecommended: false,
+    isRecommended: true,
   },
   {
     id: 17,
