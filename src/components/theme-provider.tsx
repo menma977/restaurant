@@ -144,7 +144,7 @@ export function ThemeProvider({
         return
       }
 
-      if (event.metaKey || event.ctrlKey || event.altKey) {
+      if (!event.ctrlKey || !event.shiftKey || event.metaKey || event.altKey) {
         return
       }
 
