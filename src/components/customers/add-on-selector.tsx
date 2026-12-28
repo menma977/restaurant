@@ -1,31 +1,18 @@
-import { useId, useState } from "react"
+import { useId } from "react"
 import { Button } from "@/components/ui/button"
 import { MinusIcon, PlusIcon } from "lucide-react"
-
-export interface AddOnOption {
-  id: number
-  name: string
-}
+import type { MenuAddOn } from "@/entities/customers/add-ons"
+import { formatCurrency } from "@/entities/customers/cart"
 
 interface AddOnSelectorProps {
-  options?: AddOnOption[]
+  options: MenuAddOn[]
+  quantities: Record<number, number>
+  onQuantityChange: (addOnId: number, quantity: number) => void
   title?: string
 }
 
-const defaultOptions: AddOnOption[] = [
-  { id: 1, name: "Nasi" },
-  { id: 2, name: "Lontong" },
-  { id: 3, name: "Kerupuk" },
-  { id: 4, name: "Sambal" },
-  { id: 5, name: "Tempe" },
-  { id: 6, name: "Tahu" },
-  { id: 7, name: "Es teh" },
-  { id: 8, name: "teh Hangat" },
-]
-
-export function AddOnSelector({ options = defaultOptions, title = "Tambahan" }: AddOnSelectorProps) {
+export function AddOnSelector({ options, quantities, onQuantityChange, title = "Tambahan" }: AddOnSelectorProps) {
   const idPrefix = useId()
-  const [quantities, setQuantities] = useState<Record<number, number>>({})
 
   return (
     <>
@@ -42,9 +29,12 @@ export function AddOnSelector({ options = defaultOptions, title = "Tambahan" }: 
                 type="checkbox"
                 className="size-4 shrink-0 accent-primary"
                 checked={quantity > 0}
-                onChange={(event) => setQuantities((current) => ({ ...current, [option.id]: event.target.checked ? Math.max(current[option.id] ?? 0, 1) : 0 }))}
+                onChange={(event) => onQuantityChange(option.id, event.target.checked ? Math.max(quantity, 1) : 0)}
               />
-              <span className="truncate">{option.name}</span>
+              <span className="min-w-0 truncate">
+                <span className="block">{option.name}</span>
+                <span className="block text-xs text-muted-foreground">{formatCurrency(option.price)}</span>
+              </span>
             </label>
             <div className="flex shrink-0 items-center gap-2">
               <Button
@@ -54,7 +44,7 @@ export function AddOnSelector({ options = defaultOptions, title = "Tambahan" }: 
                 className="size-8"
                 aria-label={`Kurangi ${option.name}`}
                 disabled={quantity === 0}
-                onClick={() => setQuantities((current) => ({ ...current, [option.id]: Math.max((current[option.id] ?? 0) - 1, 0) }))}
+                onClick={() => onQuantityChange(option.id, Math.max(quantity - 1, 0))}
               >
                 <MinusIcon />
               </Button>
@@ -67,7 +57,7 @@ export function AddOnSelector({ options = defaultOptions, title = "Tambahan" }: 
                 size="icon"
                 className="size-8"
                 aria-label={`Tambah ${option.name}`}
-                onClick={() => setQuantities((current) => ({ ...current, [option.id]: (current[option.id] ?? 0) + 1 }))}
+                onClick={() => onQuantityChange(option.id, quantity + 1)}
               >
                 <PlusIcon />
               </Button>

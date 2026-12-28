@@ -6,21 +6,28 @@ import { AdminLayout } from "./layouts/admin-layout"
 import { Button } from "./components/ui/button"
 import { HomePage as CustomerHomePage } from "./pages/customers/home"
 import { MenuPage } from "./pages/customers/menu"
+import { CheckoutPage } from "./pages/customers/checkout"
+import { PaymentPage } from "./pages/customers/payment"
+import { CartProvider } from "./contexts/cart-context"
 
 export function App() {
   return (
-    <BrowserRouter>
-      <LayoutManager />
+    <CartProvider>
+      <BrowserRouter>
+        <LayoutManager />
 
-      <Routes>
-        <Route path="/customer" element={<CustomerLayout />}>
-          <Route index element={<CustomerHomePage />} />
-          <Route path="menu" element={<MenuPage />} />
-        </Route>
-        <Route path="/kitchen" element={<KitchenLayout />}></Route>
-        <Route path="/admin" element={<AdminLayout />}></Route>
-      </Routes>
-    </BrowserRouter>
+        <Routes>
+          <Route path="/customer" element={<CustomerLayout />}>
+            <Route index element={<CustomerHomePage />} />
+            <Route path="menu" element={<MenuPage />} />
+            <Route path="checkout" element={<CheckoutPage />} />
+            <Route path="payment" element={<PaymentPage />} />
+          </Route>
+          <Route path="/kitchen" element={<KitchenLayout />}></Route>
+          <Route path="/admin" element={<AdminLayout />}></Route>
+        </Routes>
+      </BrowserRouter>
+    </CartProvider>
   )
 }
 

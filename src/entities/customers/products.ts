@@ -1,4 +1,5 @@
 import type { MenuCategoryId } from "@/entities/customers/categories"
+import { addOnGroups } from "@/entities/customers/add-ons"
 
 export interface MenuProduct {
   id: number
@@ -8,6 +9,7 @@ export interface MenuProduct {
   categoryId: Exclude<MenuCategoryId, 1>
   image: string
   isRecommended: boolean
+  addOnIds: readonly number[]
 }
 
 export const menuProducts: MenuProduct[] = [
@@ -19,6 +21,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 2,
     image: "/products/tongseng-kambing.png",
     isRecommended: true,
+    addOnIds: addOnGroups.soup,
   },
   {
     id: 2,
@@ -28,6 +31,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 3,
     image: "/products/sate-ayam.png",
     isRecommended: true,
+    addOnIds: addOnGroups.snack,
   },
   {
     id: 3,
@@ -37,6 +41,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 4,
     image: "/products/nasi-urap-solo-jagung-ayam.png",
     isRecommended: true,
+    addOnIds: addOnGroups.riceMeal,
   },
   {
     id: 4,
@@ -46,6 +51,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 2,
     image: "/products/opor-ayam-panggang.png",
     isRecommended: true,
+    addOnIds: addOnGroups.soup,
   },
   {
     id: 6,
@@ -55,6 +61,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 6,
     image: "/products/coklat-klasik.png",
     isRecommended: false,
+    addOnIds: addOnGroups.drink,
   },
   {
     id: 7,
@@ -64,6 +71,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 6,
     image: "/products/es-teh-leci.png",
     isRecommended: true,
+    addOnIds: addOnGroups.drink,
   },
   {
     id: 8,
@@ -73,6 +81,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 4,
     image: "/products/nasi-ayam-semarang.png",
     isRecommended: true,
+    addOnIds: addOnGroups.riceMeal,
   },
   {
     id: 9,
@@ -82,6 +91,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 4,
     image: "/products/nasi-goreng-jawa.png",
     isRecommended: true,
+    addOnIds: addOnGroups.riceMeal,
   },
   {
     id: 10,
@@ -91,6 +101,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 6,
     image: "/products/es-lemon-tea.png",
     isRecommended: false,
+    addOnIds: addOnGroups.drink,
   },
   {
     id: 11,
@@ -100,6 +111,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 2,
     image: "/products/soto-jepara.png",
     isRecommended: true,
+    addOnIds: addOnGroups.soup,
   },
   {
     id: 12,
@@ -109,6 +121,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 4,
     image: "/products/lontong-solo.png",
     isRecommended: false,
+    addOnIds: addOnGroups.riceMeal,
   },
   {
     id: 13,
@@ -118,6 +131,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 4,
     image: "/products/sego-soun-bandeng-presto.png",
     isRecommended: true,
+    addOnIds: addOnGroups.riceMeal,
   },
   {
     id: 14,
@@ -127,6 +141,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 3,
     image: "/products/sosis-solo.png",
     isRecommended: false,
+    addOnIds: addOnGroups.snack,
   },
   {
     id: 15,
@@ -136,6 +151,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 6,
     image: "/products/jus-sirsak.png",
     isRecommended: false,
+    addOnIds: addOnGroups.drink,
   },
   {
     id: 16,
@@ -145,6 +161,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 6,
     image: "/products/es-jeruk-nipis.png",
     isRecommended: true,
+    addOnIds: addOnGroups.drink,
   },
   {
     id: 17,
@@ -154,6 +171,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 6,
     image: "/products/es-kopi-susu-gula-aren.png",
     isRecommended: true,
+    addOnIds: addOnGroups.coffee,
   },
   {
     id: 18,
@@ -163,6 +181,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 4,
     image: "/products/mie-goreng-jawa.png",
     isRecommended: false,
+    addOnIds: addOnGroups.riceMeal,
   },
   {
     id: 19,
@@ -172,6 +191,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 3,
     image: "/products/tahu-walik-aci.png",
     isRecommended: false,
+    addOnIds: addOnGroups.snack,
   },
   {
     id: 20,
@@ -181,6 +201,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 6,
     image: "/products/es-kopi-alpukat.png",
     isRecommended: false,
+    addOnIds: addOnGroups.coffee,
   },
   {
     id: 21,
@@ -190,6 +211,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 3,
     image: "/products/gorengan-campur.png",
     isRecommended: false,
+    addOnIds: addOnGroups.snack,
   },
   {
     id: 22,
@@ -199,6 +221,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 3,
     image: "/products/tahu-susur.png",
     isRecommended: false,
+    addOnIds: addOnGroups.snack,
   },
   {
     id: 23,
@@ -208,6 +231,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 2,
     image: "/products/mie-godok-jawa.png",
     isRecommended: false,
+    addOnIds: addOnGroups.soup,
   },
   {
     id: 24,
@@ -217,6 +241,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 3,
     image: "/products/tahu-petis.png",
     isRecommended: false,
+    addOnIds: addOnGroups.snack,
   },
   {
     id: 25,
@@ -226,6 +251,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 5,
     image: "/products/gado-gado.png",
     isRecommended: false,
+    addOnIds: addOnGroups.ulekan,
   },
   {
     id: 26,
@@ -235,6 +261,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 5,
     image: "/products/ketoprak.png",
     isRecommended: false,
+    addOnIds: addOnGroups.ulekan,
   },
   {
     id: 27,
@@ -244,6 +271,7 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 5,
     image: "/products/tahu-telor-surabaya.png",
     isRecommended: true,
+    addOnIds: addOnGroups.ulekan,
   },
   {
     id: 28,
@@ -253,5 +281,6 @@ export const menuProducts: MenuProduct[] = [
     categoryId: 5,
     image: "/products/pecel.png",
     isRecommended: false,
+    addOnIds: addOnGroups.ulekan,
   },
 ]

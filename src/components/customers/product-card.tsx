@@ -1,20 +1,47 @@
 import type { MenuProduct } from "@/entities/customers/products"
 import { AddOnSelector } from "@/components/customers/add-on-selector"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { PlusIcon, XIcon } from "lucide-react"
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+import { useSearchParams } from "react-router"
+import { useState } from "react"
+import { getProductAddOns } from "@/entities/customers/add-ons"
+import { toCartAddOns, useCart } from "@/contexts/cart-context"
 
 interface MenuProductCardProps {
   product: MenuProduct
 }
 
 export function ProductCard({ product }: MenuProductCardProps) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [selectedAddOns, setSelectedAddOns] = useState<Record<number, number>>({})
+  const { addItem } = useCart()
+  const isOpen = searchParams.get("product") === String(product.id)
   const hasImage = product.image && product.image !== "#"
+  const addOns = getProductAddOns(product)
+
+  function handleOpenChange(open: boolean) {
+    const nextSearchParams = new URLSearchParams(searchParams)
+
+    if (open) {
+      nextSearchParams.set("product", String(product.id))
+    } else if (isOpen) {
+      nextSearchParams.delete("product")
+    }
+
+    setSearchParams(nextSearchParams, { replace: !open })
+  }
+
+  function handleAddToCart() {
+    addItem(product, toCartAddOns(addOns, selectedAddOns))
+    setSelectedAddOns({})
+    handleOpenChange(false)
+  }
 
   return (
-    <Drawer swipeDirection="down">
-      <DrawerTrigger className="w-full text-left">
+    <Drawer open={isOpen} onOpenChange={handleOpenChange} swipeDirection="down">
+      <DrawerTrigger render={<div role="button" tabIndex={0} />} nativeButton={false} className="w-full cursor-pointer text-left">
         <Card className="h-full shadow-2xs">
           {hasImage ? (
             <img src={product.image} alt={product.name} className="relative z-20 aspect-video w-full object-contain" />
@@ -38,9 +65,9 @@ export function ProductCard({ product }: MenuProductCardProps) {
                 })}
               </div>
               <div>
-                <Button className="cursor-pointer" variant="outline" size="icon" aria-label="add">
+                <span className={buttonVariants({ variant: "outline", size: "icon" })} aria-hidden="true">
                   <PlusIcon />
-                </Button>
+                </span>
               </div>
             </div>
           </CardFooter>
@@ -69,14 +96,17 @@ export function ProductCard({ product }: MenuProductCardProps) {
             </p>
           </div>
         </DrawerHeader>
-        <div className="grid grid-cols-2 gap-4 pb-4">
-          <AddOnSelector />
+        <div className="grid grid-cols-1 gap-4 pb-4 sm:grid-cols-2">
+          {addOns.length > 0 && (
+            <AddOnSelector
+              options={addOns}
+              quantities={selectedAddOns}
+              onQuantityChange={(addOnId, quantity) => setSelectedAddOns((current) => ({ ...current, [addOnId]: quantity }))}
+            />
+          )}
         </div>
-        <DrawerFooter>
-          <Button>Submit</Button>
-          <DrawerClose>
-            <Button variant="outline">Cancel</Button>
-          </DrawerClose>
+        <DrawerFooter className="flex-row justify-end">
+          <Button type="button" className="h-11 px-6 text-sm" onClick={handleAddToCart}>Tambah ke keranjang</Button>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
