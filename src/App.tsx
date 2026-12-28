@@ -10,9 +10,13 @@ import { CheckoutPage } from "./pages/customers/checkout"
 import { PaymentPage } from "./pages/customers/payment"
 import { CartProvider } from "./contexts/cart-context"
 
-const KitchenOrdersPage = lazy(() =>
-  import("./pages/kitchen/orders").then((module) => ({ default: module.KitchenOrdersPage }))
-)
+const KitchenOrdersPage = lazy(() => import("./pages/kitchen/orders").then((module) => ({ default: module.KitchenOrdersPage })))
+const AdminDashboardPage = lazy(() => import("./pages/admin/dashboard").then((module) => ({ default: module.AdminDashboardPage })))
+const AdminProductsPage = lazy(() => import("./pages/admin/products").then((module) => ({ default: module.AdminProductsPage })))
+const AdminSubProductsPage = lazy(() => import("./pages/admin/sub-products").then((module) => ({ default: module.AdminSubProductsPage })))
+const AdminTablesPage = lazy(() => import("./pages/admin/tables").then((module) => ({ default: module.AdminTablesPage })))
+const AdminFinancePage = lazy(() => import("./pages/admin/finance").then((module) => ({ default: module.AdminFinancePage })))
+const AdminCashierPage = lazy(() => import("./pages/admin/cashier").then((module) => ({ default: module.AdminCashierPage })))
 
 export function App() {
   return (
@@ -36,7 +40,56 @@ export function App() {
               }
             />
           </Route>
-          <Route path="/admin" element={<AdminLayout />}></Route>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route
+              index
+              element={
+                <Suspense fallback={<div className="p-6">Memuat dashboard...</div>}>
+                  <AdminDashboardPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="products"
+              element={
+                <Suspense fallback={<div className="p-6">Memuat produk...</div>}>
+                  <AdminProductsPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="sub-products"
+              element={
+                <Suspense fallback={<div className="p-6">Memuat sub product...</div>}>
+                  <AdminSubProductsPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="tables"
+              element={
+                <Suspense fallback={<div className="p-6">Memuat meja...</div>}>
+                  <AdminTablesPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="cashier"
+              element={
+                <Suspense fallback={<div className="p-6">Memuat kasir...</div>}>
+                  <AdminCashierPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="finance"
+              element={
+                <Suspense fallback={<div className="p-6">Memuat laporan keuangan...</div>}>
+                  <AdminFinancePage />
+                </Suspense>
+              }
+            />
+          </Route>
         </Routes>
       </BrowserRouter>
     </CartProvider>
