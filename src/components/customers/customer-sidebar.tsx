@@ -22,7 +22,7 @@ export function CustomerSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="my-5 flex items-center">
-        <img className="h-20 w-20" src="/vite.svg" alt="logo" />
+        <img className="h-20 w-20 rounded-full object-cover" src="/products/nasi-ayam-semarang.png" alt="Nasi Ayam Semarang" />
       </SidebarHeader>
 
       <SidebarContent>
