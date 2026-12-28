@@ -393,14 +393,6 @@ export function AdminCashierPage() {
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-5 pb-20 lg:pb-0">
-      <section className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-sm font-medium text-primary">Transaksi langsung</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight">Kasir</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Pilih produk, add-on, dan meja. Pembayaran dicatat manual oleh admin.</p>
-        </div>
-      </section>
-
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.78fr)]">
         <section className="min-w-0 space-y-4">
           <div className="relative">

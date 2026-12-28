@@ -36,14 +36,10 @@ export function KitchenOrdersPage() {
     return () => window.clearInterval(intervalId)
   }, [])
 
-  const cookingOrders = orders
-    .filter((order) => order.status === "queued" || order.status === "preparing")
-    .sort((a, b) => Date.parse(a.receivedAt) - Date.parse(b.receivedAt))
+  const cookingOrders = orders.filter((order) => order.status === "queued" || order.status === "preparing").sort((a, b) => Date.parse(a.receivedAt) - Date.parse(b.receivedAt))
   const queuedOrders = cookingOrders.filter((order) => order.status === "queued")
   const activeCookOrder = getActiveCookOrder(orders)
-  const orderedCookQueue = activeCookOrder
-    ? [activeCookOrder, ...cookingOrders.filter((order) => order.id !== activeCookOrder.id)]
-    : []
+  const orderedCookQueue = activeCookOrder ? [activeCookOrder, ...cookingOrders.filter((order) => order.id !== activeCookOrder.id)] : []
   const fifoPosition = new Map(orderedCookQueue.map((order, index) => [order.id, index + 1]))
   const newOrderCount = orders.filter((order) => order.status === "queued").length
   const preparingCount = orders.filter((order) => order.status === "preparing").length
@@ -55,9 +51,7 @@ export function KitchenOrdersPage() {
       const tableOrders = orders.filter((order) => order.tableId === tableId)
       const tableCookingOrders = tableOrders.filter((order) => order.status === "queued" || order.status === "preparing")
       const tableReadyOrders = tableOrders.filter((order) => order.status === "ready")
-      const deliveredAt = tableOrders
-        .filter((order) => order.status === "delivered")
-        .map((order) => Date.parse(order.statusUpdatedAt))
+      const deliveredAt = tableOrders.filter((order) => order.status === "delivered").map((order) => Date.parse(order.statusUpdatedAt))
       const sortGroup = tableOrders.some((order) => order.id === activeCookOrder?.id)
         ? 0
         : tableCookingOrders.length > 0
@@ -67,11 +61,12 @@ export function KitchenOrdersPage() {
             : deliveredAt.length > 0
               ? 3
               : 4
-      const tableOrderTimes = tableCookingOrders.length > 0
-        ? tableCookingOrders.map((order) => Date.parse(order.receivedAt))
-        : tableReadyOrders.length > 0
-          ? tableReadyOrders.map((order) => Date.parse(order.receivedAt))
-          : deliveredAt
+      const tableOrderTimes =
+        tableCookingOrders.length > 0
+          ? tableCookingOrders.map((order) => Date.parse(order.receivedAt))
+          : tableReadyOrders.length > 0
+            ? tableReadyOrders.map((order) => Date.parse(order.receivedAt))
+            : deliveredAt
 
       return {
         tableId,
@@ -134,7 +129,7 @@ export function KitchenOrdersPage() {
           <CardContent className="space-y-5 p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-sm font-bold uppercase tracking-wide text-primary">Tugas aktif · FIFO #1</p>
+                <p className="text-sm font-bold tracking-wide text-primary uppercase">Tugas aktif · FIFO #1</p>
                 <h2 className="mt-1 text-2xl font-bold">Meja {activeCookOrder.tableId}</h2>
                 <p className="text-muted-foreground">Pesanan {activeCookOrder.id}</p>
               </div>
@@ -142,22 +137,16 @@ export function KitchenOrdersPage() {
                 <div className="flex items-center gap-2 rounded-lg bg-muted px-4 py-2">
                   <Clock3 className="size-5 text-primary" />
                   <div>
-                    <p className="text-xs text-muted-foreground">
-                      {activeCookOrder.status === "preparing" ? "Waktu diproses" : "Waktu menunggu"}
-                    </p>
+                    <p className="text-xs text-muted-foreground">{activeCookOrder.status === "preparing" ? "Waktu diproses" : "Waktu menunggu"}</p>
                     <p className="text-lg font-bold tabular-nums">
                       {formatElapsed(
                         now,
-                        activeCookOrder.status === "preparing"
-                          ? activeCookOrder.processingStartedAt ?? activeCookOrder.statusUpdatedAt
-                          : activeCookOrder.receivedAt
+                        activeCookOrder.status === "preparing" ? (activeCookOrder.processingStartedAt ?? activeCookOrder.statusUpdatedAt) : activeCookOrder.receivedAt
                       )}
                     </p>
                   </div>
                 </div>
-                <span className={`rounded-full px-3 py-1 text-sm font-semibold ${statusClasses[activeCookOrder.status]}`}>
-                  {statusLabels[activeCookOrder.status]}
-                </span>
+                <span className={`rounded-full px-3 py-1 text-sm font-semibold ${statusClasses[activeCookOrder.status]}`}>{statusLabels[activeCookOrder.status]}</span>
               </div>
             </div>
 
@@ -202,13 +191,9 @@ export function KitchenOrdersPage() {
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <h3 className="text-xl font-bold">Meja {tableId}</h3>
-                      <p className="text-sm text-muted-foreground">
-                        {tableOrders.length === 0 ? "Belum ada pesanan" : `${tableOrders.length} pesanan`}
-                      </p>
+                      <p className="text-sm text-muted-foreground">{tableOrders.length === 0 ? "Belum ada pesanan" : `${tableOrders.length} pesanan`}</p>
                     </div>
-                    <span className={`rounded-full px-3 py-1 text-sm font-semibold ${getTableStatusClass(tableOrders)}`}>
-                      {getTableStatusLabel(tableOrders)}
-                    </span>
+                    <span className={`rounded-full px-3 py-1 text-sm font-semibold ${getTableStatusClass(tableOrders)}`}>{getTableStatusLabel(tableOrders)}</span>
                   </div>
 
                   {tableOrders.length === 0 ? (
@@ -227,15 +212,11 @@ export function KitchenOrdersPage() {
                             <div className="flex items-start justify-between gap-3">
                               <div>
                                 <p className="font-semibold">Pesanan {order.id}</p>
-                                <p className="text-sm text-muted-foreground">
-                                  {getOrderElapsedLabel(order, now)}
-                                </p>
+                                <p className="text-sm text-muted-foreground">{getOrderElapsedLabel(order, now)}</p>
                               </div>
                               <div className="flex flex-col items-end gap-1">
                                 {position && <span className="text-xs font-semibold text-muted-foreground">FIFO #{position}</span>}
-                                <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses[order.status]}`}>
-                                  {statusLabels[order.status]}
-                                </span>
+                                <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses[order.status]}`}>{statusLabels[order.status]}</span>
                               </div>
                             </div>
 
@@ -272,9 +253,7 @@ export function KitchenOrdersPage() {
 }
 
 function getActiveCookOrder(orders: KitchenOrder[]) {
-  const cookingOrders = orders
-    .filter((order) => order.status === "queued" || order.status === "preparing")
-    .sort((a, b) => Date.parse(a.receivedAt) - Date.parse(b.receivedAt))
+  const cookingOrders = orders.filter((order) => order.status === "queued" || order.status === "preparing").sort((a, b) => Date.parse(a.receivedAt) - Date.parse(b.receivedAt))
 
   return cookingOrders.find((order) => order.status === "preparing") ?? cookingOrders[0]
 }
@@ -288,10 +267,7 @@ function OrderItems({ order, compact = false }: OrderItemsProps) {
   return (
     <ul className={compact ? "space-y-2" : "grid gap-2 sm:grid-cols-2"}>
       {order.items.map((item, index) => (
-        <li
-          key={`${order.id}-${item.productId}-${index}`}
-          className={`flex items-center justify-between gap-3 rounded-md bg-muted/60 px-3 ${compact ? "py-2 text-sm" : "py-3"}`}
-        >
+        <li key={`${order.id}-${item.productId}-${index}`} className={`flex items-center justify-between gap-3 rounded-md bg-muted/60 px-3 ${compact ? "py-2 text-sm" : "py-3"}`}>
           <span className="font-medium">{productById.get(item.productId)?.name ?? "Produk tidak ditemukan"}</span>
           <span className="shrink-0 rounded-md bg-background px-2 py-1 text-sm font-bold">×{item.quantity}</span>
         </li>

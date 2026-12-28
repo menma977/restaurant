@@ -40,11 +40,7 @@ export function CheckoutPage() {
             return (
               <Card key={item.id}>
                 <CardContent className="flex flex-col gap-4 p-4 sm:flex-row">
-                  <img
-                    src={item.product.image}
-                    alt={item.product.name}
-                    className="size-24 shrink-0 rounded-md object-contain"
-                  />
+                  <img src={item.product.image} alt={item.product.name} className="size-24 shrink-0 rounded-md object-contain" />
 
                   <div className="min-w-0 flex-1 space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -52,12 +48,7 @@ export function CheckoutPage() {
                         <h2 className="font-semibold">{item.product.name}</h2>
                         <p className="text-sm text-muted-foreground">{formatCurrency(item.product.price)} / item</p>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={`Hapus ${item.product.name}`}
-                        onClick={() => removeItem(item.id)}
-                      >
+                      <Button variant="ghost" size="icon" aria-label={`Hapus ${item.product.name}`} onClick={() => removeItem(item.id)}>
                         <Trash2Icon />
                       </Button>
                     </div>
@@ -109,12 +100,7 @@ export function CheckoutPage() {
                                 <p className="truncate text-sm">{addOn.name}</p>
                                 <p className="text-xs text-muted-foreground">{formatCurrency(addOn.price)}</p>
                               </div>
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={() => updateAddOnQuantity(item.id, addOn.id, 1)}
-                              >
+                              <Button type="button" variant="outline" size="sm" onClick={() => updateAddOnQuantity(item.id, addOn.id, 1)}>
                                 <PlusIcon />
                                 Tambah
                               </Button>
@@ -154,7 +140,9 @@ export function CheckoutPage() {
               <span>Total</span>
               <span>{formatCurrency(total)}</span>
             </div>
-            <Button className="w-full" onClick={() => navigate("/customer/payment")}>Pembayaran</Button>
+            <Button className="w-full" onClick={() => navigate("/customer/payment")}>
+              Pembayaran
+            </Button>
           </CardContent>
         </Card>
       </div>

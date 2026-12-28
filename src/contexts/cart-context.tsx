@@ -22,10 +22,7 @@ export function CartProvider({ children }: CartProviderProps) {
   const nextItemId = useRef(1)
 
   const addItem = useCallback((product: MenuProduct, addOns: CartLineAddOn[]) => {
-    setItems((currentItems) => [
-      ...currentItems,
-      { id: String(nextItemId.current++), product, addOns },
-    ])
+    setItems((currentItems) => [...currentItems, { id: String(nextItemId.current++), product, addOns }])
   }, [])
 
   const removeItem = useCallback((itemId: string) => {
@@ -38,9 +35,7 @@ export function CartProvider({ children }: CartProviderProps) {
         item.id === itemId
           ? {
               ...item,
-              addOns: item.addOns.map((addOn) =>
-                addOn.id === addOnId ? { ...addOn, quantity: Math.max(quantity, 0) } : addOn
-              ),
+              addOns: item.addOns.map((addOn) => (addOn.id === addOnId ? { ...addOn, quantity: Math.max(quantity, 0) } : addOn)),
             }
           : item
       )

@@ -72,13 +72,7 @@ export function AdminDashboardPage() {
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <DashboardStat label="Total pesanan" value={metrics.orders.length.toLocaleString("id-ID")} detail={periodLabel} icon={Receipt} accent="bg-blue-500/10 text-blue-600" />
-        <DashboardStat
-          label="Total pembelian"
-          value={formatCurrency(metrics.totalRevenue)}
-          detail="Termasuk add-on"
-          icon={Coins}
-          accent="bg-emerald-500/10 text-emerald-600"
-        />
+        <DashboardStat label="Total pembelian" value={formatCurrency(metrics.totalRevenue)} detail="Termasuk add-on" icon={Coins} accent="bg-emerald-500/10 text-emerald-600" />
         <DashboardStat
           label="Rata-rata waktu tunggu"
           value={`${metrics.averageWaitMinutes} menit`}

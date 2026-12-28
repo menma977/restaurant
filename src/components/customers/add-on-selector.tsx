@@ -51,14 +51,7 @@ export function AddOnSelector({ options, quantities, onQuantityChange, title = "
               <span className="min-w-6 text-center tabular-nums" aria-live="polite">
                 {quantity}
               </span>
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                className="size-8"
-                aria-label={`Tambah ${option.name}`}
-                onClick={() => onQuantityChange(option.id, quantity + 1)}
-              >
+              <Button type="button" variant="outline" size="icon" className="size-8" aria-label={`Tambah ${option.name}`} onClick={() => onQuantityChange(option.id, quantity + 1)}>
                 <PlusIcon />
               </Button>
             </div>

@@ -106,7 +106,9 @@ export function ProductCard({ product }: MenuProductCardProps) {
           )}
         </div>
         <DrawerFooter className="flex-row justify-end">
-          <Button type="button" className="h-11 px-6 text-sm" onClick={handleAddToCart}>Tambah ke keranjang</Button>
+          <Button type="button" className="h-11 px-6 text-sm" onClick={handleAddToCart}>
+            Tambah ke keranjang
+          </Button>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
