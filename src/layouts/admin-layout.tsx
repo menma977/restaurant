@@ -1,4 +1,5 @@
 import { Outlet } from "react-router"
+import { BackToLandingButton } from "@/components/back-to-landing-button"
 
 export function AdminLayout() {
   return (
@@ -7,6 +8,7 @@ export function AdminLayout() {
       <main className="flex-1">
         <Outlet />
       </main>
+      <BackToLandingButton />
     </div>
   )
 }

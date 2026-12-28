@@ -4,6 +4,7 @@ import { Outlet, useLocation, useNavigate } from "react-router"
 import { Button } from "@/components/ui/button"
 import { ShoppingCart } from "lucide-react"
 import { useCart } from "@/contexts/cart-context"
+import { BackToLandingButton } from "@/components/back-to-landing-button"
 
 export function CustomerLayout() {
   const navigate = useNavigate()
@@ -23,6 +24,7 @@ export function CustomerLayout() {
           <Outlet />
         </div>
       </main>
+      <BackToLandingButton />
       {itemCount > 0 && pathname !== "/customer/checkout" && (
         <Button className="fixed right-4 bottom-20 z-40 h-12 rounded-full px-5 shadow-lg" onClick={() => navigate("/customer/checkout")}>
           <ShoppingCart />

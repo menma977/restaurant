@@ -1,4 +1,5 @@
 import { Outlet } from "react-router"
+import { BackToLandingButton } from "@/components/back-to-landing-button"
 
 export function KitchenLayout() {
   return (
@@ -7,6 +8,7 @@ export function KitchenLayout() {
       <main>
         <Outlet />
       </main>
+      <BackToLandingButton />
     </div>
   )
 }
