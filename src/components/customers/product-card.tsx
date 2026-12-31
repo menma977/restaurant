@@ -96,7 +96,7 @@ export function ProductCard({ product }: MenuProductCardProps) {
             </p>
           </div>
         </DrawerHeader>
-        <div className="grid grid-cols-1 gap-4 pb-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 px-2 pb-4 sm:grid-cols-2">
           {addOns.length > 0 && (
             <AddOnSelector
               options={addOns}
